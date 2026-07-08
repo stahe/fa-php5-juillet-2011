@@ -1,0 +1,1781 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="مقدمه‌ای بر PHP5 از طریق مثال‌ها">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/fa-php5-juillet-2011/flythy-shbkhhy-php.html">
+      
+      
+        <link rel="prev" href="tmryn-impots-b-mysql.html">
+      
+      
+        <link rel="next" href="srwrhy-php.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>9. فعالیت‌های شبکه‌ای PHP - مقدمه‌ای بر PHP5 از طریق مثال‌ها</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "مقدمه‌ای بر PHP5 از طریق مثال‌ها";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#9-php" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="مقدمه‌ای بر PHP5 از طریق مثال‌ها" class="md-header__button md-logo" aria-label="مقدمه‌ای بر PHP5 از طریق مثال‌ها" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            مقدمه‌ای بر PHP5 از طریق مثال‌ها
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              9. فعالیت‌های شبکه‌ای PHP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت تاریک"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت تاریک" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="به حالت روشن بروید"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="به حالت روشن بروید" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/fa-php5-juillet-2011" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="مقدمه‌ای بر PHP5 از طریق مثال‌ها" class="md-nav__button md-logo" aria-label="مقدمه‌ای بر PHP5 از طریق مثال‌ها" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    مقدمه‌ای بر PHP5 از طریق مثال‌ها
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/fa-php5-juillet-2011" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خوش آمدید
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pyshgftr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. پیشگفتار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rhndzy-my-khr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. راه‌اندازی محیط کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mbny-php.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. مبانی PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tmryn-mly---impots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. تمرین عملی – IMPOTS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bjkhth.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. ابجکت‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tmryn-mly---impots-b-shy-impots03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. تمرین عملی – IMPOTS با اشیاء (impots_03)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="b-stfdh-z-sgbd-w-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. با استفاده از SGBD و MySql
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tmryn-impots-b-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. تمرین IMPOTS با MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. فعالیت‌های شبکه‌ای PHP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="flythy-shbkhhy-php.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. فعالیت‌های شبکه‌ای PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-ip-inet_01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. به‌دست‌آوردن نام یا آدرس IP یک ماشین در اینترنت (inet_01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-inet_02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. یک کلاینت وب ( inet_02)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-smtp-inet_03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. یک کلاینت SMTP (inet_03)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-inet_04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. یک برنامه دوم برای ارسال ایمیل (inet_04)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="srwrhy-php.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. سرورهای PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tmryn-impots-b-srwys-web-w-mmry-shlyh.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. تمرین IMPOTS با سرویس WEB و معماری سه‌لایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="prdzsh-snd-xml-simplexml01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. پردازش سند XML (simplexml_01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tmryn-impots-b-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. تمرین IMPOTS با XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading399301881943603" name="refheading399301881943603" class="odt-bookmark-anchor"></span></p>
+<h1 id="9-php">9. <span style="color: #365f91">فعالیت‌های شبکه‌ای <bdi dir="ltr" class="odt-ltr-term">PHP</bdi></span></h1>
+<p>اکنون به توابع شبکه <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> می‌پردازیم که به ما امکان برنامه‌ریزی <bdi dir="ltr" class="odt-ltr-term">TCP / IP</bdi> (پروتکل انتقال کنترل / پروتکل اینترنت) را می‌دهند.</p>
+<p><span id="refheading399321881943603" name="refheading399321881943603" class="odt-bookmark-anchor"></span></p>
+<h2 id="91-ip-inet_01">9.1. <span style="color: #4f81bd">به‌دست‌آوردن نام یا آدرس <bdi dir="ltr" class="odt-ltr-term">IP</bdi> یک ماشین در اینترنت (<bdi dir="ltr" class="odt-ltr-term">inet</bdi>_01)</span></h2>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// توابع: نام ماشین &lt;--&gt; آدرس ماشین IP</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span><span style="color:#008000">&quot;display_errors&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;off&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// ثوابت</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$HOTES</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">array</span><span style="color:#000000">(</span><span style="color:#008000">&quot;istia.univ-angers.fr&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;www.univ-angers.fr&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;www.ibm.com&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;localhost&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;xx&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// آدرس‌های IP ماشین‌ها در $HOTES</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">for</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$i</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000080">0</span><span style="color:#000000">;</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span><span style="color:#008080"> </span><span style="color:#000000">&lt;</span><span style="color:#008080"> </span><span style="color:#000000">count(</span><span style="color:#0000ff">$HOTES</span><span style="color:#000000">);</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span><span style="color:#000000">++)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">getIPandName(</span><span style="color:#0000ff">$HOTES</span><span style="color:#000000">[</span><span style="color:#0000ff">$i</span><span style="color:#000000">]);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//پایان</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">exit</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">getIPandName(</span><span style="color:#0000ff">$nomMachine</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//$nomMachine: نام ماشینی است که آدرس آن مورد نیاز است IP</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// nomMachine--&gt;آدرس IP</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$ip</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">gethostbyname(</span><span style="color:#0000ff">$nomMachine</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$ip</span><span style="color:#008080"> </span><span style="color:#000000">!=</span><span style="color:#008080"> </span><span style="color:#0000ff">$nomMachine</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;ip[</span><span style="color:#0000ff">$nomMachine</span><span style="color:#008000">]=</span><span style="color:#0000ff">$ip</span><span style="color:#008000">\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// آدرس IP --&gt; nomMachine</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$name</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">gethostbyaddr(</span><span style="color:#0000ff">$ip</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$name</span><span style="color:#008080"> </span><span style="color:#000000">!=</span><span style="color:#008080"> </span><span style="color:#0000ff">$ip</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">      </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;name[</span><span style="color:#0000ff">$ip</span><span style="color:#008000">]=</span><span style="color:#0000ff">$name</span><span style="color:#008000">\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">}</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">else</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">      </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur, machine[</span><span style="color:#0000ff">$ip</span><span style="color:#008000">] non trouvée\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">else</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur, machine[</span><span style="color:#0000ff">$nomMachine</span><span style="color:#008000">] non trouvée\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong>نتایج</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ip[istia.univ-angers.fr]=193.49.146.171
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>name[193.49.146.171]=istia.istia.univ-angers.fr
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>ip[www.univ-angers.fr]=193.49.144.40
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>name[193.49.144.40]=ametys-fo.univ-angers.fr
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>ip[www.ibm.com]=129.42.56.216
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Erreur, machine[129.42.56.216] non trouvée
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>ip[localhost]=127.0.0.1
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>name[127.0.0.1]=localhost127.0.0.1
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>ip[]=192.168.1.11
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>name[192.168.1.11]=st-PC.home
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Erreur, machine[xx] non trouvée
+</code></pre></div>
+<p><strong>توضیحات</strong></p>
+<ul>
+  <li>خط ۴: این به سیستم دستور می‌دهد که خطاهای زمان اجرا را نمایش ندهد.
+  </li>
+</ul>
+
+<p>تابع‌های شبکه <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> در تابع <bdi dir="ltr" class="odt-ltr-term">getIpandName</bdi> در خط ۱۵ استفاده می‌شوند.</p>
+<ul>
+  <li>خط ۱۸: تابع <bdi dir="ltr" class="odt-ltr-term">gethostbyname</bdi>($nom) برای به‌دست‌آوردن آدرس <bdi dir="ltr" class="odt-ltr-term">IP</bdi> &quot;<bdi dir="ltr" class="odt-ltr-term">ip3.ip2.ip1.ip0</bdi>&quot; ماشین با نام $nom استفاده می‌شود. اگر ماشین $nom وجود نداشته باشد، تابع $nom را به‌عنوان نتیجه بازمی‌گرداند.
+  </li>
+  <li>خط ۲۲: تابع `<bdi dir="ltr" class="odt-ltr-term">gethostbyaddr</bdi>($ip)` نام میزبان برای ماشین با آدرس `$ip` را در قالب &quot;<bdi dir="ltr" class="odt-ltr-term">ip3.ip2.ip1.ip0</bdi>&quot; بازیابی می‌کند. اگر ماشین $ip وجود نداشته باشد، تابع مقدار $ip را برمی‌گرداند.
+  </li>
+</ul>
+
+<p><span id="refheading399341881943603" name="refheading399341881943603" class="odt-bookmark-anchor"></span>
+<span id="inet02" name="inet02" class="odt-bookmark-anchor"></span></p>
+<h2 id="92-inet_02">9.2. <span style="color: #4f81bd"><strong>یک کلاینت وب (</strong> <strong><bdi dir="ltr" class="odt-ltr-term">inet</bdi>_02)</strong></span></h2>
+<p>یک اسکریپت برای بازیابی محتوای صفحهٔ اصلی یک وب‌سایت.</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// مدیریت خطا</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span><span style="color:#008000">&quot;display_errors&quot;</span><span style="color:#000000">,</span><span style="color:#008000">&quot;off&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//بازیابی متن HTML از URL</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// فهرست وب‌سایت‌ها</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$SITES</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">array</span><span style="color:#000000">(</span><span style="color:#008000">&quot;istia.univ-angers.fr&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;www.univ-angers.fr&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;www.ibm.com&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;xx&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خواندن صفحات نمایه وب‌سایت‌ها در جدول $SITES</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">for</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$i</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000080">0</span><span style="color:#000000">;</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span><span style="color:#008080"> </span><span style="color:#000000">&lt;</span><span style="color:#008080"> </span><span style="color:#000000">count(</span><span style="color:#0000ff">$SITES</span><span style="color:#000000">);</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span><span style="color:#000000">++)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// صفحهٔ فهرست سایت $SITES[$i] را بخوانید</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$résultat</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">getIndex(</span><span style="color:#0000ff">$SITES</span><span style="color:#000000">[</span><span style="color:#0000ff">$i</span><span style="color:#000000">]);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//نمایش نتیجه</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;</span><span style="color:#0000ff">$résultat</span><span style="color:#008000">\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}//برای</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//پایان</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">exit</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//-----------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">getIndex(</span><span style="color:#0000ff">$site</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// فایل URL $site/ را می‌خواند و آن را در فایل $site.html ذخیره می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// فایل $site.html را ایجاد می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$html</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">fopen(</span><span style="color:#008000">&quot;</span><span style="color:#0000ff">$site</span><span style="color:#008000">.html&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;w&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(!</span><span style="color:#0000ff">$html</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Erreur lors de la création du fichier </span><span style="color:#0000ff">$site</span><span style="color:#008000">.html&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//یک اتصال روی پورت ۸۰ از $site باز می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$connexion</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">fsockopen(</span><span style="color:#0000ff">$site</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">80</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// در صورت خطا بازگرداندن</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(!</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Echec de la connexion au site (</span><span style="color:#0000ff">$site</span><span style="color:#008000">,80) : </span><span style="color:#0000ff">$erreur</span><span style="color:#008000">&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// $connexion نشان‌دهنده یک جریان ارتباطی دوطرفه است</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//بین کلاینت (این برنامه) و وب‌سروری که در حال تماس با آن است</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// این کانال برای تبادل دستورات و اطلاعات استفاده می‌شود</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//پروتکل ارتباطی HTTP است</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// کلاینت فرمان GET را برای درخواست URL / ارسال می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// دستور GET: URL HTTP/1.0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// سربرگ‌های پروتکل HTTP باید با یک خط خالی پایان یابند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">fputs(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;GET / HTTP/1.0\n\n&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// سرور اکنون در کانال $connexion پاسخ خواهد داد. آن همه را ارسال خواهد کرد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// این داده‌ها را می‌خواند و سپس کانال را می‌بندد. بنابراین کلاینت همه چیز را که از $connexion می‌رسد می‌خواند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//تا زمانی که کانال بسته شود</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">while</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$ligne</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">fgets(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1000</span><span style="color:#000000">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">fputs(</span><span style="color:#0000ff">$html</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$ligne</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// سپس کلاینت اتصال را می‌بندد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//بستن فایل $html</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$html</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//بازگشت</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Transfert réussi de la page index du site </span><span style="color:#0000ff">$site</span><span style="color:#008000">&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong>نتایج</strong>: برای مثال، فایلی که برای سایت [<bdi dir="ltr" class="odt-ltr-term">www.ibm.com</bdi>] دریافت شده است:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span>
+<span class="normal"><a href="#__codelineno-1-16">16</a></span>
+<span class="normal"><a href="#__codelineno-1-17">17</a></span>
+<span class="normal"><a href="#__codelineno-1-18">18</a></span>
+<span class="normal"><a href="#__codelineno-1-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>HTTP/1.1 302 Found
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>Date: Wed, 08 Jun 2011 15:43:56 GMT
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>Server: IBM_HTTP_Server
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>Content-Type: text/html
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>Expires: Fri, 01 Jan 1990 00:00:00 GMT
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>Pragma: no-cache
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a>Cache-Control: no-cache, must-revalidate
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a>Location: http://www.ibm.com/us/en/
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a>Content-Length: 209
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a>Kp-eeAlive: timeout=10, max=14
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a>Connection: Keep-Alive
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="cp">&lt;!DOCTYPE HTML PUBLIC &quot;-//IETF//DTD HTML 2.0//EN&quot;&gt;</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>302 Found<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Found<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>The document has moved <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;http://www.ibm.com/us/en/&quot;</span><span class="p">&gt;</span>here<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>خطوط ۱–۱۱ سربرگ‌های <bdi dir="ltr" class="odt-ltr-term">HTTP</bdi> از پاسخ سرور هستند
+  </li>
+  <li>خط ۱: سرور به کلاینت دستور می‌دهد تا به <bdi dir="ltr" class="odt-ltr-term">URL</bdi> مشخص‌شده در خط ۸ هدایت کند
+  </li>
+  <li>خط ۲: تاریخ و زمان پاسخ
+  </li>
+  <li>خط ۳: هویت وب‌سرور
+  </li>
+  <li>خط ۴: محتوایی که توسط سرور ارسال می‌شود. در این مورد، یک صفحه <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> که از خط ۱۳ شروع می‌شود
+  </li>
+  <li>خط ۱۲: خط خالی که سربرگ‌ها را پایان می‌دهد
+  </li>
+  <li>خطوط ۱۳–۱۹: صفحه‌ی <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> ارسال‌شده توسط سرور وب.
+  </li>
+</ul>
+
+<p><strong>توضیحات کد:</strong></p>
+<ul>
+  <li>خط ۷: فهرست آدرس‌های وب‌سایت‌هایی که می‌خواهیم صفحهٔ فهرست آن‌ها را دریافت کنیم. این فهرست در فایل متنی [<bdi dir="ltr" class="odt-ltr-term">nomsite.html</bdi>] ذخیره خواهد شد.
+  </li>
+  <li>خط ۱۱: تابع <bdi dir="ltr" class="odt-ltr-term">getIndex</bdi> وظیفه را انجام می‌دهد
+  </li>
+  <li>خط ۱۹: تابع <bdi dir="ltr" class="odt-ltr-term">getIndex</bdi>($<bdi dir="ltr" class="odt-ltr-term">site</bdi>) صفحه ریشه (یا صفحه اصلی) وب‌سایت $<bdi dir="ltr" class="odt-ltr-term">site</bdi> را دانلود کرده و آن را در فایل متنی $<bdi dir="ltr" class="odt-ltr-term">site.html</bdi> ذخیره می‌کند.
+  </li>
+  <li>خط ۲۷: تابع <bdi dir="ltr" class="odt-ltr-term">fsockopen</bdi>($<bdi dir="ltr" class="odt-ltr-term">site</bdi>, $<bdi dir="ltr" class="odt-ltr-term">port</bdi>) برای برقراری ارتباط با سرویس <bdi dir="ltr" class="odt-ltr-term">TCP / IP</bdi> که روی پورت $<bdi dir="ltr" class="odt-ltr-term">port</bdi> در ماشین $<bdi dir="ltr" class="odt-ltr-term">site</bdi> در حال اجرا است. پس از برقراری اتصال کلاینت/سرور، چندین سرویس <bdi dir="ltr" class="odt-ltr-term">TCP / IP</bdi> خطوط متنی را مبادله می‌کنند. این امر در مورد پروتکل <bdi dir="ltr" class="odt-ltr-term">HTTP</bdi> (پروتکل انتقال <bdi dir="ltr" class="odt-ltr-term">HyperText</bdi>) نیز صدق می‌کند. جریان داده از سرور به کلاینت سپس می‌تواند به‌عنوان یک فایل متنی در نظر گرفته شود. همین امر در مورد جریان داده از کلاینت به سرور نیز صدق می‌کند.
+  </li>
+  <li>خط ۳۸: تابع <bdi dir="ltr" class="odt-ltr-term">fputs</bdi> به کلاینت اجازه می‌دهد تا داده‌ها را به سرور ارسال کند. در اینجا، خط متنی ارسالی معنای زیر را دارد: «من صفحه ریشه (/) وب‌سایتی را که به آن متصل هستم (<bdi dir="ltr" class="odt-ltr-term">GET</bdi>) می‌خواهم.» من از پروتکل <bdi dir="ltr" class="odt-ltr-term">HTTP</bdi>، نسخه 1.0 استفاده می‌کنم&quot;. نسخه فعلی این پروتکل 1.1 است.
+  </li>
+  <li>خط ۴۲: خطوط متن در پاسخ سرور را می‌توان خط به خط با استفاده از یک حلقه <bdi dir="ltr" class="odt-ltr-term">while</bdi> خواند و در فایل متنی [$<bdi dir="ltr" class="odt-ltr-term">site.html</bdi>] ذخیره کرد. پس از اینکه وب‌سرور صفحه درخواستی را ارسال کرد، اتصال خود را با کلاینت قطع می‌کند. در سمت کلاینت، این وضعیت به‌عنوان پایان فایل تشخیص داده می‌شود.
+  </li>
+</ul>
+
+<p><span id="refheading399361881943603" name="refheading399361881943603" class="odt-bookmark-anchor"></span></p>
+<h2 id="93-smtp-inet_03">9.3. <span style="color: #4f81bd">یک کلاینت <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> (<bdi dir="ltr" class="odt-ltr-term">inet</bdi>_03)</span></h2>
+<p>در میان پروتکل‌های <bdi dir="ltr" class="odt-ltr-term">TCP / IP</bdi>، <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> (پروتکل انتقال <bdi dir="ltr" class="odt-ltr-term">SendMail</bdi>) پروتکل ارتباطی برای سرویس ارسال پیام است.</p>
+<p>یادداشت‌ها:</p>
+<ul>
+  <li>روی یک سیستم ویندوزی که نرم‌افزار آنتی‌ویروس نصب شده است، برنامه آنتی‌ویروس احتمالاً مانع از اتصال اسکریپت <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> به پورت ۲۵ یک سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> می‌شود. بنابراین لازم است نرم‌افزار آنتی‌ویروس را غیرفعال کنید. برای مثال، برای <bdi dir="ltr" class="odt-ltr-term">McAfee</bdi> می‌توانید این کار را به شرح زیر انجام دهید:
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000643000001ECE58BB136.png" width="680" height="209" style="display:inline-block; margin:4px;width:17.997cm;height:5.523cm;" class="odt-zoomable" data-zoom-src="images/1000000000000643000001ECE58BB136.png" /></td></tr></table>
+
+<ul>
+  <li>برای [1]، کنسول <bdi dir="ltr" class="odt-ltr-term">VirusScan</bdi> را فعال کنید
+  </li>
+  <li>برای [2]، سرویس [<bdi dir="ltr" class="odt-ltr-term">Protection lors de l</bdi>&#x27;<bdi dir="ltr" class="odt-ltr-term">accès</bdi>] را متوقف کنید
+  </li>
+  <li>برای [3]، سرویس متوقف می‌شود
+  </li>
+</ul>
+
+<p>اسکریپت:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// کلاینت SMTP (پروتکل انتقال SendMail) برای ارسال یک پیام استفاده شد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//اطلاعات از فایلی $INFOS که شامل خطوط زیر است گرفته می‌شود</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خط ۱: SMTP، فرستنده، گیرنده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خطوط بعدی: متن پیام</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// فرستنده: آدرس ایمیل فرستنده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//گیرنده: آدرس ایمیل گیرنده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// SMTP: نام سرور SMTP مورد استفاده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//پروتکل ارتباطی: SMTP کلاینت-سرور</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// -&gt; کلاینت به پورت ۲۵ سرور SMTP متصل می‌شود</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// &lt;- سرور یک پیام خوش‌آمدگویی برای کلاینت ارسال می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// -&gt; کلاینت فرمان EHLO را ارسال می‌کند: نام میزبان آن</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// &lt;- سرور با OK پاسخ می‌دهد یا خیر</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// -&gt; کلاینت فرمان «mail from: &lt;sender&gt;» را ارسال می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// &lt;- سرور با OK پاسخ می‌دهد یا خیر</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//-&gt; کلاینت فرمان rcpt را به: &lt;recipient&gt; ارسال می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//&lt;- سرور با OK پاسخ می‌دهد یا خیر</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// -&gt; کلاینت فرمان &#x27;data&#x27; را ارسال می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// &lt;- سرور با OK پاسخ می‌دهد یا خیر</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//-&gt; کلاینت تمام خطوط پیام خود را ارسال می‌کند و با خطی حاوی پایان می‌دهد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// یک کاراکتر واحد.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// &lt;- سرور با OK پاسخ می‌دهد یا خیر</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// -&gt; کلاینت فرمان &#x27;quit&#x27; را ارسال می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// &lt;- سرور با OK پاسخ می‌دهد یا خیر</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//پاسخ‌های سرور به شکل xxx متن هستند، که در آن xxx یک عدد سه‌رقمی است. هر عددی که xxx ≥ ۵۰۰ باشد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// نشان‌دهنده خطا است. پاسخ ممکن است شامل چندین خط باشد که همه آن‌ها به جز خط آخر با xxx شروع می‌شوند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// به شکل xxx (فاصله)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//خطوط متنی مبادله‌شده باید با کاراکترهای RC(#13) و LF(#10) پایان یابند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// داده‌ها</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">$INFOS = &quot;mail.txt&quot;; //پارامترها برای ارسال ایمیل</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// بازیابی تنظیمات ایمیل</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">list</span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$message</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">getInfos(</span><span style="color:#0000ff">$INFOS</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خطا؟</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;</span><span style="color:#0000ff">$erreur</span><span style="color:#008000">\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">exit</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Envoi du message [</span><span style="color:#0000ff">$smtpServer</span><span style="color:#008000">,</span><span style="color:#0000ff">$expéditeur</span><span style="color:#008000">,</span><span style="color:#0000ff">$destinataire</span><span style="color:#008000">]\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//ارسال ایمیل در حالت تفصیلی</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$résultat</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">sendmail(</span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$message</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Résultat de l&#x27;envoi : </span><span style="color:#0000ff">$résultat</span><span style="color:#008000">\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//پایان</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">exit</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//-----------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">getInfos(</span><span style="color:#0000ff">$fichier</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//اطلاعات را بازمی‌گرداند ($smtp,$expéditeur,$destinataire,$message) از فایل متنی $fichier</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خط ۱: smtp, فرستنده, گیرنده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خطوط بعدی: متن پیام</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// باز کردن $fichier</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$infos</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">fopen(</span><span style="color:#0000ff">$fichier</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;r&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//آیا فایل $fichier وجود دارد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(!</span><span style="color:#0000ff">$infos</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">array</span><span style="color:#000000">(</span><span style="color:#008000">&quot;Le fichier </span><span style="color:#0000ff">$fichier</span><span style="color:#008000"> n&#x27;a pu être ouvert en lecture&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خواندن خط اول</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$ligne</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">fgets(</span><span style="color:#0000ff">$infos</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1000</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// حذف کاراکتر پایان خط</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$ligne</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">cutNewLineChar(</span><span style="color:#0000ff">$ligne</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//بازیابی فیلدهای SMTP، فرستنده و گیرنده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$champs</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">explode(</span><span style="color:#008000">&quot;,&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$ligne</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//آیا تعداد فیلدها صحیح است؟</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(count(</span><span style="color:#0000ff">$champs</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">!=</span><span style="color:#008080"> </span><span style="color:#000080">3</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#008000">&quot;La ligne 1 du fichier </span><span style="color:#0000ff">$fichier</span><span style="color:#008000"> (serveur smtp, expéditeur, destinataire) a un</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008000">nombre de champs incorrect&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// پردازش اطلاعات بازیابی‌شده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">for</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$i</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000080">0</span><span style="color:#000000">;</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span><span style="color:#008080"> </span><span style="color:#000000">&lt;</span><span style="color:#008080"> </span><span style="color:#000000">count(</span><span style="color:#0000ff">$champs</span><span style="color:#000000">);</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span><span style="color:#000000">++)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$champs</span><span style="color:#000000">[</span><span style="color:#0000ff">$i</span><span style="color:#000000">]</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">trim(</span><span style="color:#0000ff">$champs</span><span style="color:#000000">[</span><span style="color:#0000ff">$i</span><span style="color:#000000">]);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//بازیابی فیلدها</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">list</span><span style="color:#000000">(</span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#0000ff">$champs</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خواندن پیام</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$message</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#008000">&quot;&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">while</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$ligne</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">fgets(</span><span style="color:#0000ff">$infos</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1000</span><span style="color:#000000">))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$message</span><span style="color:#000000">.=</span><span style="color:#0000ff">$ligne</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$infos</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// بازگشت</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">array</span><span style="color:#000000">(</span><span style="color:#008000">&quot;&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$message</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//-----------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">sendmail(</span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$message</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$verbose</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//ارسال می‌کند $message به سرور SMTP $smtpserver به نمایندگی از $expéditeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//برای $destinataire. اگر $verbose=1 باشد، تبادله‌های کلاینت-سرور را ردیابی می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//نام مشتری را بازیابی می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$client</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">gethostbyaddr(gethostbyname(</span><span style="color:#008000">&quot;&quot;</span><span style="color:#000000">));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//اتصال را روی پورت ۲۵ از $smtpServer باز می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$connexion</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">fsockopen(</span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">25</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//در صورت رخ دادن خطا بازمی‌گردد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(!</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Echec de la connexion au site (</span><span style="color:#0000ff">$smtpServer</span><span style="color:#008000">,25)&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// $connexion نشان‌دهنده یک جریان ارتباطی دوطرفه است</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// بین مشتری (این برنامه) و سرور SMTP مورد تماس</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// این کانال برای تبادل دستورات و اطلاعات استفاده می‌شود</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// پس از برقراری اتصال، سرور یک پیام خوش‌آمدگویی ارسال می‌کند که خوانده می‌شود</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$erreur</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">sendCommand(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$verbose</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$erreur</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// دستور &#x27;ehlo&#x27;:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$erreur</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">sendCommand(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;EHLO </span><span style="color:#0000ff">$client</span><span style="color:#008000">&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$verbose</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$erreur</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// دستور &#x27;mail from&#x27;:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$erreur</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">sendCommand(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;MAIL FROM: &lt;</span><span style="color:#0000ff">$expéditeur</span><span style="color:#008000">&gt;&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$verbose</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$erreur</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// فرمان rcpt به:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$erreur</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">sendCommand(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;RCPT TO: &lt;</span><span style="color:#0000ff">$destinataire</span><span style="color:#008000">&gt;&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$verbose</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$erreur</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// دستور داده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$erreur</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">sendCommand(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;DATA&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$verbose</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$erreur</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// در حال آماده‌سازی پیام برای ارسال</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// باید شامل خطوط زیر باشد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// از: فرستنده</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// به: گیرنده</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// خط خالی</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// پیام</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">// .</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$data</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#008000">&quot;From: </span><span style="color:#0000ff">$expéditeur</span><span style="color:#008000">\r\nTo: </span><span style="color:#0000ff">$destinataire</span><span style="color:#008000">\r\n</span><span style="color:#0000ff">$message</span><span style="color:#008000">\r\n.\r\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$erreur</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">sendCommand(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$data</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$verbose</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">0</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$erreur</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// دستور خروج</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$erreur</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">sendCommand(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;QUIT&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$verbose</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$erreur</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// پایان</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">fclose(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Message envoyé&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">sendCommand(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$commande</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$verbose</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$withRCLF</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//ارسال می‌کند $commande به کانال $connexion</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// حالت تفصیلی اگر $verbose=1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//اگر $withRCLF=1 باشد، توالی RCLF را به تبادل اضافه می‌کند</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// داده‌ها</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$withRCLF</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$RCLF</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#008000">&quot;\r\n&quot;</span><span style="color:#000000">;</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">else</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$RCLF</span><span style="color:#000000">=</span><span style="color:#008000">&quot;&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// دستور ارسال را ارسال کنید اگر $commande خالی نباشد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$commande</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">fputs(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;</span><span style="color:#0000ff">$commande$RCLF</span><span style="color:#008000">&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//اکو احتمالی</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$verbose</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">      </span><span style="color:#000000">affiche(</span><span style="color:#0000ff">$commande</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }//اگر</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خواندن پاسخ</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$réponse</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">fgets(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1000</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// اکوی احتمالی</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$verbose</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#000000">affiche(</span><span style="color:#0000ff">$réponse</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">2</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//بازیابی کد خطا</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$codeErreur</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">substr(</span><span style="color:#0000ff">$réponse</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">0</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">3</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// آخرین خط پاسخ؟</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">while</span><span style="color:#008080"> </span><span style="color:#000000">(substr(</span><span style="color:#0000ff">$réponse</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">3</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">==</span><span style="color:#008080"> </span><span style="color:#008000">&quot;-&quot;</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     // خواندن پاسخ</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="color:#0000ff">$réponse</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">fgets(</span><span style="color:#0000ff">$connexion</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">1000</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     // بازتاب احتمالی</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$verbose</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">      </span><span style="color:#000000">affiche(</span><span style="color:#0000ff">$réponse</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">2</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }//در حالی که</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// پاسخ کامل</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خطایی که توسط سرور بازگردانده شده؟</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$codeErreur</span><span style="color:#008080"> </span><span style="color:#000000">&gt;=</span><span style="color:#008080"> </span><span style="color:#000080">500</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#000000">substr(</span><span style="color:#0000ff">$réponse</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">4</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//بدون خطا بازگردانده شد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#008000">&quot;&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">affiche(</span><span style="color:#0000ff">$échange</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$sens</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// $échange را روی صفحه نمایش می‌دهد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// اگر $sens=1 باشد، نمایش می‌دهد --&gt;$echange</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// اگر $sens=2 باشد، نمایش می‌دهد &lt;-- $échange بدون دو کاراکتر آخر RCLF</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">switch</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$sens</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">case</span><span style="color:#008080"> </span><span style="color:#000080">1</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">      </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;--&gt; [</span><span style="color:#0000ff">$échange</span><span style="color:#008000">]\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">      </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">case</span><span style="color:#008080"> </span><span style="color:#000080">2</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">      </span><span style="color:#0000ff">$L</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">strlen(</span><span style="color:#0000ff">$échange</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">      </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;&lt;-- [&quot;</span><span style="color:#008080"> </span><span style="color:#000000">.</span><span style="color:#008080"> </span><span style="color:#000000">substr(</span><span style="color:#0000ff">$échange</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#000080">0</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$L</span><span style="color:#008080"> </span><span style="color:#000000">-</span><span style="color:#008080"> </span><span style="color:#000080">2</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">.</span><span style="color:#008080"> </span><span style="color:#008000">&quot;]\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">      </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }//سوئیچ</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">cutNewLinechar(</span><span style="color:#0000ff">$ligne</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// کاراکتر پایان خط از $ligne حذف می‌شود اگر وجود داشته باشد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">...</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>فایل <bdi dir="ltr" class="odt-ltr-term">infos.txt:</bdi></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span>
+<span class="normal"><a href="#__codelineno-2-6">6</a></span>
+<span class="normal"><a href="#__codelineno-2-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>smtp.orange.fr, serge.tahe@univ-angers.fr , serge.tahe@istia.univ-angers.fr
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Subject: test
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>ligne1
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>ligne2
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>ligne3
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>خط ۱: [<bdi dir="ltr" class="odt-ltr-term">smtp.orange.fr</bdi>] – سرور مورد استفاده برای ارسال ایمیل؛ [<bdi dir="ltr" class="odt-ltr-term">serge.tahe@univ-angers.fr</bdi>] – آدرس فرستنده؛ [<bdi dir="ltr" class="odt-ltr-term">serge.tahe@istia.univ-angers.fr</bdi>] – آدرس گیرنده
+  </li>
+  <li>خط ۲: سرآیندهای پیام. در اینجا تنها یکی وجود دارد، موضوع پیام.
+  </li>
+  <li>خط ۳: خط خالی نشان‌دهنده پایان سرآیندهای پیام است
+  </li>
+  <li>خطوط ۴–۷: متن پیام
+  </li>
+</ul>
+
+<p><strong>خ</strong>روجی صفحه:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span>
+<span class="normal"><a href="#__codelineno-3-22">22</a></span>
+<span class="normal"><a href="#__codelineno-3-23">23</a></span>
+<span class="normal"><a href="#__codelineno-3-24">24</a></span>
+<span class="normal"><a href="#__codelineno-3-25">25</a></span>
+<span class="normal"><a href="#__codelineno-3-26">26</a></span>
+<span class="normal"><a href="#__codelineno-3-27">27</a></span>
+<span class="normal"><a href="#__codelineno-3-28">28</a></span>
+<span class="normal"><a href="#__codelineno-3-29">29</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>Envoi du message [smtp.orange.fr,serge.tahe@univ-angers.fr,serge.tahe@univ-angers.fr]
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>&lt;-- [220 mwinf5d05 ME ESMTP server ready]
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>--&gt; [EHLO st-PC.home]
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>&lt;-- [250-mwinf5d05 hello [2.1.22.82], pleased to meet you]
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>&lt;-- [250-HELP]
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>&lt;-- [250-AUTH LOGIN PLAIN]
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>&lt;-- [250-SIZE 44000000]
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>&lt;-- [250-ENHANCEDSTATUSCODES]
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>&lt;-- [250-8BITMIME]
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a>&lt;-- [250 OK]
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a>--&gt; [MAIL FROM: &lt;serge.tahe@univ-angers.fr&gt;]
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a>&lt;-- [250 2.1.0 &lt;serge.tahe@univ-angers.fr&gt; sender ok]
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a>--&gt; [RCPT TO: &lt;serge.tahe@univ-angers.fr&gt;]
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a>&lt;-- [250 2.1.5 &lt;serge.tahe@univ-angers.fr&gt; recipient ok]
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a>--&gt; [DATA]
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a>&lt;-- [354 enter mail, end with &quot;.&quot; on a line by itself]
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a>--&gt; [From: serge.tahe@univ-angers.fr
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a>To: serge.tahe@univ-angers.fr
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a>Subject: test
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a>
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a>ligne1
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a>ligne2
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a>ligne3
+<a id="__codelineno-3-24" name="__codelineno-3-24"></a>.
+<a id="__codelineno-3-25" name="__codelineno-3-25"></a>]
+<a id="__codelineno-3-26" name="__codelineno-3-26"></a>&lt;-- [250 2.0.0 Ag3i1h0051mFoG203g3ip1 mail accepted for delivery]
+<a id="__codelineno-3-27" name="__codelineno-3-27"></a>--&gt; [QUIT]
+<a id="__codelineno-3-28" name="__codelineno-3-28"></a>&lt;-- [221 2.0.0 mwinf5d05 ME closing connection]
+<a id="__codelineno-3-29" name="__codelineno-3-29"></a>Résultat de l&#39;envoi : Message envoyé
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>خط ۱: پیام پیشرفت اجرای اسکریپت
+  </li>
+  <li>خط ۲: اولین پاسخ از سرور <bdi dir="ltr" class="odt-ltr-term">SMTP.</bdi> این پاسخ پس از اتصال کلاینت به پورت ۲۵ سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> ارسال می‌شود. پاسخ‌های سرور شامل خطوطی به شکل [<bdi dir="ltr" class="odt-ltr-term">xxx message</bdi>] یا [<bdi dir="ltr" class="odt-ltr-term">xxx-message</bdi>] هستند. سینتکس اول نشان می‌دهد که پاسخ کامل است. xxx یک کد وضعیت است. مقدار ۵۰۰ یا بالاتر نشان‌دهنده خطا است. سینتکس دوم نشان می‌دهد که پاسخ کامل نیست و یک خط دیگر دنبال خواهد شد.
+  </li>
+  <li>خط ۲: سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> نشان می‌دهد که آماده دریافت دستورات است
+  </li>
+  <li>خط ۳: کلاینت فرمان [<bdi dir="ltr" class="odt-ltr-term">EHLO nomDeMachine</bdi>] را ارسال می‌کند، که در آن <bdi dir="ltr" class="odt-ltr-term">nomDeMachine</bdi> نام میزبان ماشینی است که کلاینت روی آن در حال اجرا است
+  </li>
+  <li>خطوط ۴–۱۰: پاسخ از سمت سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi>
+  </li>
+  <li>خط ۱۱: کلاینت فرمان [<bdi dir="ltr" class="odt-ltr-term">MAIL FROM:</bdi> &lt;<bdi dir="ltr" class="odt-ltr-term">expéditeur</bdi>&gt;] را ارسال می‌کند که آدرس ایمیل فرستنده را مشخص می‌کند.
+  </li>
+  <li>خط ۱۲: سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> نشان می‌دهد که این آدرس را می‌پذیرد. اگر نحو نادرست بود، می‌توانست آن را رد کند. با این حال، بررسی نمی‌کند که آیا آدرس ایمیل واقعاً وجود دارد یا خیر.
+  </li>
+  <li>خط ۱۳: کلاینت فرمان [<bdi dir="ltr" class="odt-ltr-term">RCPT TO:</bdi> &lt;<bdi dir="ltr" class="odt-ltr-term">destinataire</bdi>&gt;] را ارسال می‌کند که آدرس ایمیل گیرنده پیام را مشخص می‌کند.
+  </li>
+  <li>خط ۱۴: سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> پاسخ می‌دهد که این آدرس را می‌پذیرد. در اینجا نیز یک بررسی نحوی انجام می‌شود.
+  </li>
+  <li>خط ۱۵: کلاینت فرمان [<bdi dir="ltr" class="odt-ltr-term">DATA</bdi>] را ارسال می‌کند که به کاربر نشان می‌دهد خطوط بعدی خود پیام را تشکیل می‌دهند.
+  </li>
+  <li>خط ۱۶: سرور پاسخ می‌دهد که پیام قابل ارسال است. پیام از مجموعه‌ای از خطوط متن تشکیل شده است که باید با خطی حاوی یک کاراکتر واحد به پایان برسد: یک نقطه.
+  </li>
+  <li>خطوط ۱۷–۲۵: پیامی که توسط کلاینت ارسال می‌شود
+  </li>
+  <li>خطوط ۱۷–۱۹: سرآیندهای پیام [<bdi dir="ltr" class="odt-ltr-term">From:, To:, Subject:</bdi>] به ترتیب برای نشان دادن فرستنده، گیرنده و موضوع پیام استفاده می‌شوند.
+  </li>
+  <li>خط ۲۰: یک خط خالی که پایان سرآیندها را نشان می‌دهد
+  </li>
+  <li>خطوط ۲۱–۲۳: متن پیام
+  </li>
+  <li>خط ۲۴: خطی متشکل از یک نقطه، که پایان پیام را نشان می‌دهد.
+  </li>
+  <li>خط ۲۶: سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> پاسخ می‌دهد که پیام را می‌پذیرد
+  </li>
+  <li>خط ۲۷: کلاینت فرمان [<bdi dir="ltr" class="odt-ltr-term">QUIT</bdi>] را ارسال می‌کند تا نشان دهد که کارش تمام شده است
+  </li>
+  <li>خط ۲۸: سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> پاسخ می‌دهد که قصد دارد اتصال را با مشتری ببندد
+  </li>
+</ul>
+
+<p><strong>توضیحات</strong> کد</p>
+<p>ما وارد جزئیات زیاد کد اسکریپت نمی‌شویم، زیرا به طور گسترده توضیح داده شده است.</p>
+<ul>
+  <li>خطوط ۴۸–۸۰: تابع مسئول پردازش فایل [<bdi dir="ltr" class="odt-ltr-term">infos.txt</bdi>] است که حاوی پیام ارسالی به همراه اطلاعات لازم برای ارسال آن می‌باشد. این تابع یک آرایه را بازمی‌گرداند ($<bdi dir="ltr" class="odt-ltr-term">erreur</bdi>, $<bdi dir="ltr" class="odt-ltr-term">smtpServer</bdi>, $<bdi dir="ltr" class="odt-ltr-term">expéditeur</bdi>, $<bdi dir="ltr" class="odt-ltr-term">destinataire</bdi>, $<bdi dir="ltr" class="odt-ltr-term">messge</bdi>) که شامل موارد زیر است:
+    <ul>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">erreur:</bdi> یک پیام خطا در صورت وجود، در غیر این صورت خالی.
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">smtpServer:</bdi> نام سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> برای اتصال
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">expéditeur:</bdi> آدرس ایمیل فرستنده
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">destinataire:</bdi> آدرس ایمیل گیرنده
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">message:</bdi> پیامی که باید ارسال شود. علاوه بر متن پیام، ممکن است سربرگ‌ها نیز وجود داشته باشند.
+      </li>
+    </ul>
+  </li>
+  <li>خطوط ۸۴–۱۵۷: تابع <bdi dir="ltr" class="odt-ltr-term">sendMail</bdi> مسئول ارسال پیام است. پارامترهای آن به شرح زیر است:
+    <ul>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">smtpServer:</bdi> نام سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> برای اتصال
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">expéditeur:</bdi> آدرس ایمیل فرستنده
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">destinataire:</bdi> آدرس ایمیل گیرنده
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">message:</bdi> پیامی که باید ارسال شود.
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">verbose:</bdi> مقدار ۱ نشان می‌دهد که ارتباط با سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> باید در کنسول ثبت شود.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>تابع <bdi dir="ltr" class="odt-ltr-term">sendMail</bdi> یک پیام خطا را بازمی‌گرداند؛ اگر خطایی رخ نداده باشد، خالی است.</p>
+<ul>
+  <li>خط ۸۸: نام ویندوزی رایانه‌ای را که <bdi dir="ltr" class="odt-ltr-term">OS</bdi> روی آن اجرا می‌شود، بازیابی می‌کند.
+  </li>
+  <li>خط ۹۹: ما دیده‌ایم که دیالوگ کلاینت/سرور از این الگو پیروی می‌کند:
+    <ul>
+      <li>کلاینت یک دستور را در یک خط ارسال می‌کند
+      </li>
+      <li>پاسخی از سرور در یک یا چند خط
+      </li>
+    </ul>
+  </li>
+  <li>خطوط ۱۶۱–۲۰۸: تابع <bdi dir="ltr" class="odt-ltr-term">sendCommand</bdi> پارامترهای زیر را می‌پذیرد:
+    <ul>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">connexion:</bdi> کانال <bdi dir="ltr" class="odt-ltr-term">TCP / IP</bdi> که کلاینت را به سرور متصل می‌کند
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">commande:</bdi> دستوری که باید از طریق این کانال ارسال شود. پاسخ سرور به این دستور خوانده خواهد شد.
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">verbose:</bdi> مقدار 1 نشان می‌دهد که مبادلات با سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> باید در کنسول نمایش داده شوند.
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">withRCLF:</bdi> مقدار ۱ برای آن نشان می‌دهد که کاراکتر پایان خط &quot;\r\n&quot; باید به انتهای دستور اضافه شود
+      </li>
+    </ul>
+  </li>
+  <li>خط 173: کلاینت فرمان را ارسال می‌کند
+  </li>
+  <li>خط ۱۸۱: خواندن اولین خط پاسخ سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> به شکل <bdi dir="ltr" class="odt-ltr-term">xxx text</bdi> یا <bdi dir="ltr" class="odt-ltr-term">xxx-text.</bdi> حالت دوم نشان می‌دهد که سرور خط دیگری برای ارسال دارد. xxx کد خطای ارسال‌شده توسط سرور است.
+  </li>
+  <li>خط ۱۸۸ – بازیابی کد خطا از پاسخ
+  </li>
+  <li>خطوط ۱۹۱–۱۹۹: خواندن سایر خطوط پاسخ
+  </li>
+  <li>خطوط ۲۰۳–۲۰۴: اگر کد خطا &gt;=۵۰۰ باشد، سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> در حال گزارش خطا است.
+  </li>
+</ul>
+
+<h2 id="94-inet_04">9.4. <span style="color: #4f81bd">یک برنامه دوم برای ارسال ایمیل (<bdi dir="ltr" class="odt-ltr-term">inet</bdi>_04)</span></h2>
+<p>این اسکریپت همان قابلیت اسکریپت قبلی را دارد: ارسال ایمیل. برای این کار، از ماژول‌های کتابخانه <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> استفاده می‌کنیم. این کتابخانه حاوی ده‌ها ماژول در زمینه‌های مختلف است. ما از موارد زیر استفاده خواهیم کرد:</p>
+<ul>
+  <li><bdi dir="ltr" class="odt-ltr-term">Net/SMTP:</bdi> ماژولی برای ارتباط با سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi>
+  </li>
+  <li><bdi dir="ltr" class="odt-ltr-term">Mail:</bdi> ماژولی برای مدیریت ارسال ایمیل‌ها با استفاده از پروتکل‌های مختلف.
+  </li>
+  <li><bdi dir="ltr" class="odt-ltr-term">Mail/Mime:</bdi> ماژولی برای ایجاد پیامی که ممکن است شامل اسناد پیوست باشد.
+  </li>
+</ul>
+
+<p>برای استفاده از این ماژول‌ها، باید ابتدا آن‌ها را روی ماشینی که اسکریپت <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> را اجرا می‌کند، نصب کنید. نصب بسته نرم‌افزاری <bdi dir="ltr" class="odt-ltr-term">WampServer</bdi>، یک مفسر <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> را نصب می‌کند. در ساختار دایرکتوری آن، می‌توان ماژول‌های <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> را نصب کرد.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000020800000285D75E6C46.png" width="260" height="323" style="display:inline-block; margin:4px;width:6.879cm;height:8.534cm;" class="odt-zoomable" data-zoom-src="images/100000000000020800000285D75E6C46.png" /></td></tr></table>
+
+<ul>
+  <li>در [1]، پوشه نصب برای مفسر <bdi dir="ltr" class="odt-ltr-term">PHP</bdi>
+  </li>
+  <li>به داخل [2]، پوشه <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi>، که حاوی ماژول‌های <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> برای نصب خواهد بود
+  </li>
+  <li>به [3]، فایل دسته‌ای [<bdi dir="ltr" class="odt-ltr-term">go-pear.bat</bdi>] که کتابخانه <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> را راه‌اندازی می‌کند
+  </li>
+</ul>
+
+<p>برای راه‌اندازی کتابخانه <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi>، یک پنجره <bdi dir="ltr" class="odt-ltr-term">DOS</bdi> را باز کرده و فایل [<bdi dir="ltr" class="odt-ltr-term">go-pear.bat</bdi>] را اجرا کنید. این اسکریپت به وب‌سایت کتابخانه <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> متصل خواهد شد. بنابراین اتصال اینترنت لازم است.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>C:\serveursSGBD\wamp21\bin\PHP\php5.3.5&gt;go-pear.bat
+</code></pre></div>
+<p>پس از اتصال به وب‌سایت کتابخانه (<bdi dir="ltr" class="odt-ltr-term">PEAR</bdi>)، اسکریپت تعدادی آیتم را دانلود خواهد کرد. در میان این موارد، یک اسکریپت جدید به نام [<bdi dir="ltr" class="odt-ltr-term">pear.bat</bdi>] وجود دارد. ما از این اسکریپت برای نصب ماژول‌های مختلفی (<bdi dir="ltr" class="odt-ltr-term">PEAR</bdi>) که به آنها نیاز داریم، استفاده خواهیم کرد. این اسکریپت با آرگومان‌ها فراخوانی می‌شود. در میان این آرگومان‌ها، آرگومان [<bdi dir="ltr" class="odt-ltr-term">help</bdi>] فهرستی از دستورات قابل قبول اسکریپت را ارائه می‌دهد:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">serveursSGBD</span>\<span class="n">wamp21</span>\<span class="nb">bin</span>\<span class="n">PHP</span>\<span class="n">php5</span><span class="mf">.3.5</span><span class="o">&gt;</span><span class="n">pear</span> <span class="n">help</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">Commands</span><span class="p">:</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">build</span>                  <span class="n">Build</span> <span class="n">an</span> <span class="n">Extension</span> <span class="n">From</span> <span class="n">C</span> <span class="n">Source</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">bundle</span>                 <span class="n">Unpacks</span> <span class="n">a</span> <span class="n">Pecl</span> <span class="n">Package</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">channel</span><span class="o">-</span><span class="n">add</span>            <span class="n">Add</span> <span class="n">a</span> <span class="n">Channel</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">channel</span><span class="o">-</span><span class="n">alias</span>          <span class="n">Specify</span> <span class="n">an</span> <span class="n">alias</span> <span class="n">to</span> <span class="n">a</span> <span class="n">channel</span> <span class="n">name</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">channel</span><span class="o">-</span><span class="n">delete</span>         <span class="n">Remove</span> <span class="n">a</span> <span class="n">Channel</span> <span class="n">From</span> <span class="n">the</span> <span class="n">List</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">channel</span><span class="o">-</span><span class="n">discover</span>       <span class="n">Initialize</span> <span class="n">a</span> <span class="n">Channel</span> <span class="kn">from</span><span class="w"> </span><span class="nn">its</span> <span class="n">server</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">channel</span><span class="o">-</span><span class="n">info</span>           <span class="n">Retrieve</span> <span class="n">Information</span> <span class="n">on</span> <span class="n">a</span> <span class="n">Channel</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">channel</span><span class="o">-</span><span class="n">login</span>          <span class="n">Connects</span> <span class="ow">and</span> <span class="n">authenticates</span> <span class="n">to</span> <span class="n">remote</span> <span class="n">channel</span> <span class="n">server</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">channel</span><span class="o">-</span><span class="n">logout</span>         <span class="n">Logs</span> <span class="n">out</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">remote</span> <span class="n">channel</span> <span class="n">server</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">channel</span><span class="o">-</span><span class="n">update</span>         <span class="n">Update</span> <span class="n">an</span> <span class="n">Existing</span> <span class="n">Channel</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">clear</span><span class="o">-</span><span class="n">cache</span>            <span class="n">Clear</span> <span class="n">Web</span> <span class="n">Services</span> <span class="n">Cache</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="n">config</span><span class="o">-</span><span class="n">create</span>          <span class="n">Create</span> <span class="n">a</span> <span class="n">Default</span> <span class="n">configuration</span> <span class="n">file</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="n">config</span><span class="o">-</span><span class="n">get</span>             <span class="n">Show</span> <span class="n">One</span> <span class="n">Setting</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="n">config</span><span class="o">-</span><span class="n">help</span>            <span class="n">Show</span> <span class="n">Information</span> <span class="n">About</span> <span class="n">Setting</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="n">config</span><span class="o">-</span><span class="nb">set</span>             <span class="n">Change</span> <span class="n">Setting</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="n">config</span><span class="o">-</span><span class="n">show</span>            <span class="n">Show</span> <span class="n">All</span> <span class="n">Settings</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="n">convert</span>                <span class="n">Convert</span> <span class="n">a</span> <span class="n">package</span><span class="o">.</span><span class="n">xml</span> <span class="mf">1.0</span> <span class="n">to</span> <span class="n">package</span><span class="o">.</span><span class="n">xml</span> <span class="mf">2.0</span> <span class="nb">format</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="n">cvsdiff</span>                <span class="n">Run</span> <span class="n">a</span> <span class="s2">&quot;cvs diff&quot;</span> <span class="k">for</span> <span class="nb">all</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">a</span> <span class="n">package</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="n">cvstag</span>                 <span class="n">Set</span> <span class="n">CVS</span> <span class="n">Release</span> <span class="n">Tag</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="n">download</span>               <span class="n">Download</span> <span class="n">Package</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="n">download</span><span class="o">-</span><span class="nb">all</span>           <span class="n">Downloads</span> <span class="n">each</span> <span class="n">available</span> <span class="n">package</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">default</span> <span class="n">channel</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="n">info</span>                   <span class="n">Display</span> <span class="n">information</span> <span class="n">about</span> <span class="n">a</span> <span class="n">package</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="n">install</span>                <span class="n">Install</span> <span class="n">Package</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="nb">list</span>                   <span class="n">List</span> <span class="n">Installed</span> <span class="n">Packages</span> <span class="n">In</span> <span class="n">The</span> <span class="n">Default</span> <span class="n">Channel</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="nb">list</span><span class="o">-</span><span class="nb">all</span>               <span class="n">List</span> <span class="n">All</span> <span class="n">Packages</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="nb">list</span><span class="o">-</span><span class="n">channels</span>          <span class="n">List</span> <span class="n">Available</span> <span class="n">Channels</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="nb">list</span><span class="o">-</span><span class="n">files</span>             <span class="n">List</span> <span class="n">Files</span> <span class="n">In</span> <span class="n">Installed</span> <span class="n">Package</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="nb">list</span><span class="o">-</span><span class="n">upgrades</span>          <span class="n">List</span> <span class="n">Available</span> <span class="n">Upgrades</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="n">login</span>                  <span class="n">Connects</span> <span class="ow">and</span> <span class="n">authenticates</span> <span class="n">to</span> <span class="n">remote</span> <span class="n">server</span> <span class="p">[</span><span class="n">Deprecated</span> <span class="n">i</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="n">n</span> <span class="n">favor</span> <span class="n">of</span> <span class="n">channel</span><span class="o">-</span><span class="n">login</span><span class="p">]</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a><span class="n">logout</span>                 <span class="n">Logs</span> <span class="n">out</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">remote</span> <span class="n">server</span> <span class="p">[</span><span class="n">Deprecated</span> <span class="ow">in</span> <span class="n">favor</span> <span class="n">of</span> <span class="n">c</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="n">hannel</span><span class="o">-</span><span class="n">logout</span><span class="p">]</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="n">makerpm</span>                <span class="n">Builds</span> <span class="n">an</span> <span class="n">RPM</span> <span class="n">spec</span> <span class="n">file</span> <span class="kn">from</span><span class="w"> </span><span class="nn">a</span> <span class="n">PEAR</span> <span class="n">package</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a><span class="n">package</span>                <span class="n">Build</span> <span class="n">Package</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="n">package</span><span class="o">-</span><span class="n">dependencies</span>   <span class="n">Show</span> <span class="n">package</span> <span class="n">dependencies</span>
+<a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a><span class="n">package</span><span class="o">-</span><span class="n">validate</span>       <span class="n">Validate</span> <span class="n">Package</span> <span class="n">Consistency</span>
+<a id="__codelineno-5-40" name="__codelineno-5-40" href="#__codelineno-5-40"></a><span class="n">pickle</span>                 <span class="n">Build</span> <span class="n">PECL</span> <span class="n">Package</span>
+<a id="__codelineno-5-41" name="__codelineno-5-41" href="#__codelineno-5-41"></a><span class="n">remote</span><span class="o">-</span><span class="n">info</span>            <span class="n">Information</span> <span class="n">About</span> <span class="n">Remote</span> <span class="n">Packages</span>
+<a id="__codelineno-5-42" name="__codelineno-5-42" href="#__codelineno-5-42"></a><span class="n">remote</span><span class="o">-</span><span class="nb">list</span>            <span class="n">List</span> <span class="n">Remote</span> <span class="n">Packages</span>
+<a id="__codelineno-5-43" name="__codelineno-5-43" href="#__codelineno-5-43"></a><span class="n">run</span><span class="o">-</span><span class="n">scripts</span>            <span class="n">Run</span> <span class="n">Post</span><span class="o">-</span><span class="n">Install</span> <span class="n">Scripts</span> <span class="n">bundled</span> <span class="k">with</span> <span class="n">a</span> <span class="n">package</span>
+<a id="__codelineno-5-44" name="__codelineno-5-44" href="#__codelineno-5-44"></a><span class="n">run</span><span class="o">-</span><span class="n">tests</span>              <span class="n">Run</span> <span class="n">Regression</span> <span class="n">Tests</span>
+<a id="__codelineno-5-45" name="__codelineno-5-45" href="#__codelineno-5-45"></a><span class="n">search</span>                 <span class="n">Search</span> <span class="n">remote</span> <span class="n">package</span> <span class="n">database</span>
+<a id="__codelineno-5-46" name="__codelineno-5-46" href="#__codelineno-5-46"></a><span class="n">shell</span><span class="o">-</span><span class="n">test</span>             <span class="n">Shell</span> <span class="n">Script</span> <span class="n">Test</span>
+<a id="__codelineno-5-47" name="__codelineno-5-47" href="#__codelineno-5-47"></a><span class="n">sign</span>                   <span class="n">Sign</span> <span class="n">a</span> <span class="n">package</span> <span class="n">distribution</span> <span class="n">file</span>
+<a id="__codelineno-5-48" name="__codelineno-5-48" href="#__codelineno-5-48"></a><span class="n">svntag</span>                 <span class="n">Set</span> <span class="n">SVN</span> <span class="n">Release</span> <span class="n">Tag</span>
+<a id="__codelineno-5-49" name="__codelineno-5-49" href="#__codelineno-5-49"></a><span class="n">uninstall</span>              <span class="n">Un</span><span class="o">-</span><span class="n">install</span> <span class="n">Package</span>
+<a id="__codelineno-5-50" name="__codelineno-5-50" href="#__codelineno-5-50"></a><span class="n">update</span><span class="o">-</span><span class="n">channels</span>        <span class="n">Update</span> <span class="n">the</span> <span class="n">Channel</span> <span class="n">List</span>
+<a id="__codelineno-5-51" name="__codelineno-5-51" href="#__codelineno-5-51"></a><span class="n">upgrade</span>                <span class="n">Upgrade</span> <span class="n">Package</span>
+<a id="__codelineno-5-52" name="__codelineno-5-52" href="#__codelineno-5-52"></a><span class="n">upgrade</span><span class="o">-</span><span class="nb">all</span>            <span class="n">Upgrade</span> <span class="n">All</span> <span class="n">Packages</span> <span class="p">[</span><span class="n">Deprecated</span> <span class="ow">in</span> <span class="n">favor</span> <span class="n">of</span> <span class="n">calling</span> <span class="n">upgr</span>
+<a id="__codelineno-5-53" name="__codelineno-5-53" href="#__codelineno-5-53"></a><span class="n">ade</span> <span class="k">with</span> <span class="n">no</span> <span class="n">parameters</span><span class="p">]</span>
+<a id="__codelineno-5-54" name="__codelineno-5-54" href="#__codelineno-5-54"></a><span class="n">Usage</span><span class="p">:</span> <span class="n">pear</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span> <span class="n">command</span> <span class="p">[</span><span class="n">command</span><span class="o">-</span><span class="n">options</span><span class="p">]</span> <span class="o">&lt;</span><span class="n">parameters</span><span class="o">&gt;</span>
+<a id="__codelineno-5-55" name="__codelineno-5-55" href="#__codelineno-5-55"></a><span class="n">Type</span> <span class="s2">&quot;pear help options&quot;</span> <span class="n">to</span> <span class="nb">list</span> <span class="nb">all</span> <span class="n">options</span><span class="o">.</span>
+<a id="__codelineno-5-56" name="__codelineno-5-56" href="#__codelineno-5-56"></a><span class="n">Type</span> <span class="s2">&quot;pear help shortcuts&quot;</span> <span class="n">to</span> <span class="nb">list</span> <span class="nb">all</span> <span class="n">command</span> <span class="n">shortcuts</span><span class="o">.</span>
+<a id="__codelineno-5-57" name="__codelineno-5-57" href="#__codelineno-5-57"></a><span class="n">Type</span> <span class="s2">&quot;pear help &lt;command&gt;&quot;</span> <span class="n">to</span> <span class="n">get</span> <span class="n">the</span> <span class="n">help</span> <span class="k">for</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">command</span><span class="o">.</span>
+</code></pre></div>
+<p>دستور [<bdi dir="ltr" class="odt-ltr-term">install</bdi>] برای نصب ماژول‌های <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> استفاده می‌شود. راهنمای دستور [<bdi dir="ltr" class="odt-ltr-term">install</bdi>] را می‌توان درخواست کرد:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">serveursSGBD</span>\<span class="n">wamp21</span>\<span class="nb">bin</span>\<span class="n">PHP</span>\<span class="n">php5</span><span class="mf">.3.5</span><span class="o">&gt;</span><span class="n">pear</span> <span class="n">help</span> <span class="n">install</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">pear</span> <span class="n">install</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span> <span class="p">[</span><span class="n">channel</span><span class="o">/</span><span class="p">]</span><span class="o">&lt;</span><span class="n">package</span><span class="o">&gt;</span> <span class="o">...</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">Installs</span> <span class="n">one</span> <span class="ow">or</span> <span class="n">more</span> <span class="n">PEAR</span> <span class="n">packages</span><span class="o">.</span>  <span class="n">You</span> <span class="n">can</span> <span class="n">specify</span> <span class="n">a</span> <span class="n">package</span> <span class="n">to</span> <span class="n">install</span> <span class="ow">in</span> <span class="n">four</span> <span class="n">ways</span><span class="p">:</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="s2">&quot;Package-1.0.tgz&quot;</span> <span class="p">:</span> <span class="n">installs</span> <span class="kn">from</span><span class="w"> </span><span class="nn">a</span> <span class="n">local</span> <span class="n">file</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="s2">&quot;http://example.com/Package-1.0.tgz&quot;</span> <span class="p">:</span> <span class="n">installs</span> <span class="kn">from</span><span class="w"> </span><span class="nn">anywhere</span> <span class="n">on</span> <span class="n">the</span> <span class="n">net</span><span class="o">.</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="s2">&quot;package.xml&quot;</span> <span class="p">:</span> <span class="n">installs</span> <span class="n">the</span> <span class="n">package</span> <span class="n">described</span> <span class="ow">in</span> <span class="n">package</span><span class="o">.</span><span class="n">xml</span><span class="o">.</span>  <span class="n">Useful</span> <span class="k">for</span> <span class="n">testing</span><span class="p">,</span> <span class="ow">or</span> <span class="k">for</span> <span class="n">wrapping</span> <span class="n">a</span> <span class="n">PEAR</span> <span class="n">package</span> <span class="ow">in</span> <span class="n">another</span> <span class="n">package</span> <span class="n">manager</span> <span class="n">such</span> <span class="k">as</span> <span class="n">RPM</span><span class="o">.</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="s2">&quot;Package[-version/state][.tar]&quot;</span> <span class="p">:</span> <span class="n">queries</span> <span class="n">your</span> <span class="n">default</span> <span class="n">channel</span><span class="s1">&#39;s server(pear.php.net) and downloads the newest package with the preferred quality/state (stable).</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">To</span> <span class="n">retrieve</span> <span class="n">Package</span> <span class="n">version</span> <span class="mf">1.1</span><span class="p">,</span> <span class="n">use</span> <span class="s2">&quot;Package-1.1,&quot;</span> <span class="n">to</span> <span class="n">retrieve</span> <span class="n">Package</span> <span class="n">state</span> <span class="n">beta</span><span class="p">,</span> <span class="n">use</span> <span class="s2">&quot;Package-beta.&quot;</span>  <span class="n">To</span> <span class="n">retrieve</span> <span class="n">an</span> <span class="n">uncompressed</span> <span class="n">file</span><span class="p">,</span> <span class="n">append</span> <span class="o">.</span><span class="n">tar</span> <span class="p">(</span><span class="n">make</span> <span class="n">sure</span> <span class="n">there</span> <span class="ow">is</span> <span class="n">no</span> <span class="n">file</span> <span class="n">by</span> <span class="n">the</span> <span class="n">same</span> <span class="n">name</span> <span class="n">first</span><span class="p">)</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="n">To</span> <span class="n">download</span> <span class="n">a</span> <span class="n">package</span> <span class="kn">from</span><span class="w"> </span><span class="nn">another</span> <span class="n">channel</span><span class="p">,</span> <span class="n">prefix</span> <span class="k">with</span> <span class="n">the</span> <span class="n">channel</span> <span class="n">name</span> <span class="n">like</span> <span class="s2">&quot;channel/Package&quot;</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="n">More</span> <span class="n">than</span> <span class="n">one</span> <span class="n">package</span> <span class="n">may</span> <span class="n">be</span> <span class="n">specified</span> <span class="n">at</span> <span class="n">once</span><span class="o">.</span>  <span class="n">It</span> <span class="ow">is</span> <span class="n">ok</span> <span class="n">to</span> <span class="n">mix</span> <span class="n">these</span> <span class="n">four</span> <span class="n">ways</span> <span class="n">of</span> <span class="n">specifying</span> <span class="n">packages</span><span class="o">.</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="n">Options</span><span class="p">:</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>  <span class="o">-</span><span class="n">f</span><span class="p">,</span> <span class="o">--</span><span class="n">force</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>        <span class="n">will</span> <span class="n">overwrite</span> <span class="n">newer</span> <span class="n">installed</span> <span class="n">packages</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>  <span class="o">-</span><span class="n">l</span><span class="p">,</span> <span class="o">--</span><span class="n">loose</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>        <span class="n">do</span> <span class="ow">not</span> <span class="n">check</span> <span class="k">for</span> <span class="n">recommended</span> <span class="n">dependency</span> <span class="n">version</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>  <span class="o">-</span><span class="n">n</span><span class="p">,</span> <span class="o">--</span><span class="n">nodeps</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>        <span class="n">ignore</span> <span class="n">dependencies</span><span class="p">,</span> <span class="n">install</span> <span class="n">anyway</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>  <span class="o">-</span><span class="n">r</span><span class="p">,</span> <span class="o">--</span><span class="n">register</span><span class="o">-</span><span class="n">only</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>        <span class="n">do</span> <span class="ow">not</span> <span class="n">install</span> <span class="n">files</span><span class="p">,</span> <span class="n">only</span> <span class="n">register</span> <span class="n">the</span> <span class="n">package</span> <span class="k">as</span> <span class="n">installed</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>  <span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">soft</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>        <span class="n">soft</span> <span class="n">install</span><span class="p">,</span> <span class="n">fail</span> <span class="n">silently</span><span class="p">,</span> <span class="ow">or</span> <span class="n">upgrade</span> <span class="k">if</span> <span class="n">already</span> <span class="n">installed</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>  <span class="o">-</span><span class="n">B</span><span class="p">,</span> <span class="o">--</span><span class="n">nobuild</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>        <span class="n">don</span><span class="s1">&#39;t build C extensions</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>  <span class="o">-</span><span class="n">Z</span><span class="p">,</span> <span class="o">--</span><span class="n">nocompress</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>        <span class="n">request</span> <span class="n">uncompressed</span> <span class="n">files</span> <span class="n">when</span> <span class="n">downloading</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>  <span class="o">-</span><span class="n">R</span> <span class="n">DIR</span><span class="p">,</span> <span class="o">--</span><span class="n">installroot</span><span class="o">=</span><span class="n">DIR</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>        <span class="n">root</span> <span class="n">directory</span> <span class="n">used</span> <span class="n">when</span> <span class="n">installing</span> <span class="n">files</span> <span class="p">(</span><span class="n">ala</span> <span class="n">PHP</span><span class="s1">&#39;s INSTALL_ROOT), use packagingroot for RPM</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>  <span class="o">-</span><span class="n">P</span> <span class="n">DIR</span><span class="p">,</span> <span class="o">--</span><span class="n">packagingroot</span><span class="o">=</span><span class="n">DIR</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>        <span class="n">root</span> <span class="n">directory</span> <span class="n">used</span> <span class="n">when</span> <span class="n">packaging</span> <span class="n">files</span><span class="p">,</span> <span class="n">like</span> <span class="n">RPM</span> <span class="n">packaging</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>  <span class="o">--</span><span class="n">ignore</span><span class="o">-</span><span class="n">errors</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>        <span class="n">force</span> <span class="n">install</span> <span class="n">even</span> <span class="k">if</span> <span class="n">there</span> <span class="n">were</span> <span class="n">errors</span>
+<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>  <span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="o">--</span><span class="n">alldeps</span>
+<a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>        <span class="n">install</span> <span class="nb">all</span> <span class="n">required</span> <span class="ow">and</span> <span class="n">optional</span> <span class="n">dependencies</span>
+<a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>  <span class="o">-</span><span class="n">o</span><span class="p">,</span> <span class="o">--</span><span class="n">onlyreqdeps</span>
+<a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a>        <span class="n">install</span> <span class="nb">all</span> <span class="n">required</span> <span class="n">dependencies</span>
+<a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>  <span class="o">-</span><span class="n">O</span><span class="p">,</span> <span class="o">--</span><span class="n">offline</span>
+<a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a>        <span class="n">do</span> <span class="ow">not</span> <span class="n">attempt</span> <span class="n">to</span> <span class="n">download</span> <span class="nb">any</span> <span class="n">urls</span> <span class="ow">or</span> <span class="n">contact</span> <span class="n">channels</span>
+<a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a>  <span class="o">-</span><span class="n">p</span><span class="p">,</span> <span class="o">--</span><span class="n">pretend</span>
+<a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a>        <span class="n">Only</span> <span class="nb">list</span> <span class="n">the</span> <span class="n">packages</span> <span class="n">that</span> <span class="n">would</span> <span class="n">be</span> <span class="n">downloaded</span>
+</code></pre></div>
+<p>ماژول‌های <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> که باید نصب شوند به شرح زیر هستند: [<bdi dir="ltr" class="odt-ltr-term">Mail</bdi>]، [<bdi dir="ltr" class="odt-ltr-term">Mail</bdi>_Mime]، [<bdi dir="ltr" class="odt-ltr-term">Net</bdi>_SMTP]. در پنجرهٔ <bdi dir="ltr" class="odt-ltr-term">DOS</bdi>، دستورات زیر را به ترتیب وارد کنید:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>&lt;PHP_installDir&gt;pear install Mail
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>...
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>&lt;PHP_installDir&gt;pear install Mail_Mime
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>…
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>&lt;PHP_installDir&gt;pear install Net_SMTP
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>…
+</code></pre></div>
+<p>که در آن &lt;<bdi dir="ltr" class="odt-ltr-term">PHP</bdi>_installDir&gt; پوشه نصب تفسیرگر <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> است (در این مثال: <bdi dir="ltr" class="odt-ltr-term">C:</bdi>\<bdi dir="ltr" class="odt-ltr-term">serveursSGBD</bdi>\<bdi dir="ltr" class="odt-ltr-term">wamp21</bdi>\bin\<bdi dir="ltr" class="odt-ltr-term">PHP</bdi>\<bdi dir="ltr" class="odt-ltr-term">php5.3.5</bdi>)</p>
+<p>می‌توانید ماژول‌های نصب‌شده را مشاهده کنید:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>C:\serveursSGBD\wamp21\bin\PHP\php5.3.5&gt;pear list
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>INSTALLED PACKAGES, CHANNEL PEAR.php.NET:
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>=========================================
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>PACKAGE          VERSION STATE
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Archive_Tar      1.3.7   stable
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>Console_Getopt   1.3.1   stable
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>Mail             1.2.0   stable
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>Mail_Mime        1.8.1   stable
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>Net_SMTP         1.6.0   stable
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>Net_Socket       1.0.10  stable
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>PEAR             1.9.4   stable
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>PHPUnit          1.3.2   stable
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>Structures_Graph 1.0.4   stable
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>XML_Util         1.2.1   stable
+</code></pre></div>
+<p>ماژول‌ها در پوشه &lt;<bdi dir="ltr" class="odt-ltr-term">PHP</bdi>_installDir&gt;/<bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> نصب می‌شوند:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000020B000003164B6AAF0C.png" width="262" height="395" style="display:inline-block; margin:4px;width:6.92cm;height:10.451cm;" class="odt-zoomable" data-zoom-src="images/100000000000020B000003164B6AAF0C.png" /></td></tr></table>
+
+<p>با نصب ماژول‌های <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi>، اسکریپت <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> برای ارسال ایمیل‌ها به صورت زیر درمی‌آید:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// مدیریت خطا</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span><span style="color:#008000">&quot;display_errors&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;off&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//ماژول‌ها</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">ini_set(</span><span style="color:#008000">&quot;include_path&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;.;C:\serveursSGBD\wamp21\bin\PHP\php5.3.5\PEAR&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">require_once</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Mail.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">require_once</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Mail/Mime.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">require_once</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Net/SMTP.php&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// کلاینت SMTP (SendMail پروتکل انتقال) برای ارسال یک پیام</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//اطلاعات از فایلی به نام $INFOS که شامل خطوط زیر است، گرفته شده است</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خط ۱: smtp, فرستنده, گیرنده, پیوست</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خطوط بعدی: متن پیام</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// ارسال‌کننده: ایمیل ارسال‌کننده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//گیرنده: آدرس ایمیل گیرنده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// SMTP: نام سرور SMTP برای استفاده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// پیوست: نام سند برای پیوست کردن</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// داده‌ها</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">$INFOS = &quot;mail2.txt&quot;; //پارامترهای ارسال ایمیل</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// بازیابی تنظیمات ایمیل</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">list</span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$message</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$sujet</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$attachement</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">getInfos(</span><span style="color:#0000ff">$INFOS</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خطا؟</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$erreur</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;</span><span style="color:#0000ff">$erreur</span><span style="color:#008000">\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">exit</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Envoi du message [</span><span style="color:#0000ff">$smtpServer</span><span style="color:#008000">,</span><span style="color:#0000ff">$expéditeur</span><span style="color:#008000">,</span><span style="color:#0000ff">$destinataire</span><span style="color:#008000">,</span><span style="color:#0000ff">$sujet</span><span style="color:#008000">, </span><span style="color:#0000ff">$attachement</span><span style="color:#008000">]\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//ارسال ایمیل در حالت تفصیلی</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$résultat</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">sendmail(</span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$message</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$sujet</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$attachement</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">print</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Résultat de l&#x27;envoi : </span><span style="color:#0000ff">$résultat</span><span style="color:#008000">\n&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//پایان</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">exit</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//-----------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">getInfos(</span><span style="color:#0000ff">$fichier</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// اطلاعات را بازمی‌گرداند ($smtp,$expéditeur,$destinataire,$message, $sujet, $attachement) استخراج‌شده از فایل متنی $fichier</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خط ۱: smtp, فرستنده, گیرنده, موضوع, پیوست</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// خطوط بعدی: متن پیام</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//بازگشت</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">array</span><span style="color:#000000">(</span><span style="color:#008000">&quot;&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$message</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$sujet</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$attachement</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//getInfos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//-----------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">sendmail(</span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$message</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$sujet</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$attachement</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// ارسال می‌کند $message به سرور SMTP $smtpserver به نمایندگی از $expéditeur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//به $destinataire. سند $attachement به پیام پیوست شده است</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// پیام دارای موضوع $sujet است</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">//پیام</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$msg</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">new</span><span style="color:#008080"> </span><span style="color:#000000">Mail_Mime();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$msg</span><span style="color:#000000">-&gt;setTXTBody(</span><span style="color:#0000ff">$message</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$msg</span><span style="color:#000000">-&gt;addAttachment(</span><span style="color:#0000ff">$attachement</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$headers</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#0000ff">$msg</span><span style="color:#000000">-&gt;headers(</span><span style="font-weight:bold;color:#000000">array</span><span style="color:#000000">(</span><span style="color:#008000">&quot;From&quot;</span><span style="color:#008080"> </span><span style="color:#000000">=&gt;</span><span style="color:#008080"> </span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;To&quot;</span><span style="color:#008080"> </span><span style="color:#000000">=&gt;</span><span style="color:#008080"> </span><span style="color:#0000ff">$destinataire</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Subject&quot;</span><span style="color:#008080"> </span><span style="color:#000000">=&gt;</span><span style="color:#008080"> </span><span style="color:#0000ff">$sujet</span><span style="color:#000000">));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008080">//ارسال شد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$mailer</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">&amp;Mail::factory(</span><span style="color:#008000">&quot;smtp&quot;</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">array</span><span style="color:#000000">(</span><span style="color:#008000">&quot;host&quot;</span><span style="color:#008080"> </span><span style="color:#000000">=&gt;</span><span style="color:#008080"> </span><span style="color:#0000ff">$smtpServer</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#008000">&quot;port&quot;</span><span style="color:#008080"> </span><span style="color:#000000">=&gt;</span><span style="color:#008080"> </span><span style="color:#000080">25</span><span style="color:#000000">));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#0000ff">$envoi</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#0000ff">$mailer</span><span style="color:#000000">-&gt;send(</span><span style="color:#0000ff">$expéditeur</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$headers</span><span style="color:#000000">,</span><span style="color:#008080"> </span><span style="color:#0000ff">$msg</span><span style="color:#000000">-&gt;get());</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold;color:#000000">if</span><span style="color:#008080"> </span><span style="color:#000000">(</span><span style="color:#0000ff">$envoi</span><span style="color:#008080"> </span><span style="color:#000000">===</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">TRUE</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#008000">&quot;Message envoyé&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span><span style="color:#008080"> </span><span style="font-weight:bold;color:#000000">else</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold;color:#000000">return</span><span style="color:#008080"> </span><span style="color:#0000ff">$envoi</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// --------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">function</span><span style="color:#008080"> </span><span style="color:#000000">cutNewLinechar(</span><span style="color:#0000ff">$ligne</span><span style="color:#000000">)</span><span style="color:#008080"> </span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// علامت پایان خط از $ligne در صورت وجود حذف می‌شود</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="color:#000000">…</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>فایل [<bdi dir="ltr" class="odt-ltr-term">mail2.txt</bdi>]:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span>
+<span class="normal"><a href="#__codelineno-9-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>smtp.orange.fr, serge.tahe@univ-angers.fr , serge.tahe@univ-angers.fr, test, document.pdf
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>ligne1
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>ligne2
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>ligne3
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>خط ۱: به ترتیب، سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi>، آدرس فرستنده، آدرس گیرنده، موضوع پیام و سند پیوست.
+  </li>
+  <li>خطوط ۲–۴: متن پیام
+  </li>
+</ul>
+
+<p><strong>خروجی</strong> صفحه</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Envoi du message [smtp.orange.fr,serge.tahe@univ-angers.fr,serge.tahe@univ-angers.fr,test, document.pdf]
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Résultat de l&#39;envoi : Message envoyé
+</code></pre></div>
+<p><strong>نظرات</strong></p>
+<p>این اسکریپت تنها در تابع <bdi dir="ltr" class="odt-ltr-term">sendmail</bdi> خود با نسخه قبلی متفاوت است. ما این تابع را در زیر توضیح می‌دهیم:</p>
+<ul>
+  <li>خط ۶: اسکریپت‌های <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> از ماژول‌های <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> در دایرکتوری‌ای نصب شده‌اند که به طور پیش‌فرض توسط تفسیرگر <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> اسکن نمی‌شود. برای اطمینان از اینکه تفسیرگر بتواند ماژول‌های <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> را پیدا کند، ما به‌صورت دستی دایرکتوری‌هایی را که تفسیرگر <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> باید جستجو کند، مشخص می‌کنیم. امکان تغییر برخی پارامترهای پیکربندی تفسیرگر <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> در زمان اجرا وجود دارد. این تغییر تنها برای اسکریپتی که آن را ایجاد می‌کند قابل مشاهده است و فقط در زمانی که آن اسکریپت در حال اجراست. پیکربندی پیش‌فرض برای تفسیرگر <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> را می‌توان در فایل &lt;<bdi dir="ltr" class="odt-ltr-term">PHP_installdir</bdi>&gt;/<bdi dir="ltr" class="odt-ltr-term">PHP.ini</bdi> یافت. این فایل شامل خطوطی به شکل زیر است 
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>clé=valeur
+</code></pre></div>
+<p>مقدار این کلید را می‌توان در زمان اجرا توسط تابع ini_set(<bdi dir="ltr" class="odt-ltr-term">key, nouvelle</bdi>_valeur) تغییر داد. کلیدی که توسط تفسیرگر برای مشخص کردن مسیر جستجو برای توابع و کلاس‌های <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> که در اسکریپت به آنها ارجاع داده شده است، استفاده می‌شود، &#x27;<bdi dir="ltr" class="odt-ltr-term">include</bdi>_path&#x27; است. در اینجا، ما در مسیر جستجو هم پوشه اسکریپت (.) و هم پوشه <bdi dir="ltr" class="odt-ltr-term">PEAR</bdi> را که در داخل پوشه نصب تفسیرگر <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> قرار دارد، شامل می‌کنیم.</p>
+<ul>
+  <li>خطوط ۷–۹: اسکریپت‌های <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> برای ارسال ایمیل‌ها بارگذاری می‌شوند.
+  </li>
+  <li>خط ۵۰: تابع <bdi dir="ltr" class="odt-ltr-term">sendmail</bdi> که مسئول ارسال ایمیل است. پارامترهای آن به شرح زیر است:
+  </li>
+</ul>
+
+<ol>
+    <ul>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">smtpServer:</bdi> نام سرور <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> برای اتصال
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">expéditeur:</bdi> آدرس ایمیل فرستنده
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">destinataire:</bdi> آدرس ایمیل گیرنده
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">message:</bdi> پیام ارسالی.
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">sujet:</bdi> موضوع پیام
+      </li>
+      <li>$<bdi dir="ltr" class="odt-ltr-term">attachement:</bdi> نام سندی که باید به پیام پیوست شود
+      </li>
+    </ul>
+</ol>
+
+<p>تابع <bdi dir="ltr" class="odt-ltr-term">sendMail</bdi> یک پیام خطا را بازمی‌گرداند؛ اگر خطایی رخ نداده باشد، یک پیام خالی بازمی‌گرداند.</p>
+<ul>
+  <li>خط ۵۶: ایجاد یک پیام از نوع <bdi dir="ltr" class="odt-ltr-term">Mail_Mime.</bdi> این پیام شامل سربرگ‌ها (<bdi dir="ltr" class="odt-ltr-term">From, To, Subject</bdi>) و یک بدنه (خود پیام) است.
+  </li>
+  <li>خط ۵۷: بدنه پیام <bdi dir="ltr" class="odt-ltr-term">Mail_Mime</bdi> تنظیم می‌شود.
+  </li>
+  <li>خط ۵۸: یک سند به پیام پیوست شده است
+  </li>
+  <li>خط ۵۹: سربرگ‌های (<bdi dir="ltr" class="odt-ltr-term">From, To, Subject</bdi>) پیام <bdi dir="ltr" class="odt-ltr-term">Mail_Mime</bdi> تنظیم می‌شوند
+  </li>
+  <li>خط ۶۱: کلاس مسئول ارسال پیام <bdi dir="ltr" class="odt-ltr-term">Mail_Mime</bdi> ایجاد می‌شود. پارامتر اول متد نام پروتکلی است که باید استفاده شود، در این مورد پروتکل <bdi dir="ltr" class="odt-ltr-term">SMTP.</bdi> پارامتر دوم آرایه‌ای است که نام و پورت سرویس <bdi dir="ltr" class="odt-ltr-term">SMTP</bdi> مورد استفاده را مشخص می‌کند
+  </li>
+  <li>خط ۶۲: ارسال پیام. متد `<bdi dir="ltr" class="odt-ltr-term">send</bdi>` سه پارامتر می‌گیرد: آدرس فرستنده، سرآیندهای پیام `<bdi dir="ltr" class="odt-ltr-term">Mail_Mime</bdi>` و بدنه پیام `<bdi dir="ltr" class="odt-ltr-term">Mail_Mime</bdi>`. تابع `<bdi dir="ltr" class="odt-ltr-term">send</bdi>` مقدار بولی `<bdi dir="ltr" class="odt-ltr-term">TRUE</bdi>` را در صورت ارسال موفقیت‌آمیز پیام بازمی‌گرداند، و در غیر این صورت یک پیام خطا.
+  </li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        این آموزش دوره, نوشته شده توسط <strong>سرگئه تاه</strong>, تحت شرایط مجوز Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported</em> در دسترس عموم قرار گرفته است.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
